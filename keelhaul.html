@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Keelhaul — David DeBerardinis</title>
+    <meta name="description" content="Keelhaul — a top-down pirate adventure and ship RPG developed in Unity with C#.">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Atmosphere -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <svg class="brand-mark" viewBox="0 0 180 180" aria-hidden="true">
+                    <path d="M38 20 H100 A70 70 0 0 1 100 160 H38 Z"
+                          fill="none" stroke="currentColor" stroke-width="7"/>
+                    <path d="M58 43 H99 A47 47 0 0 1 99 137 H58 Z"
+                          fill="none" stroke="currentColor" stroke-width="3" opacity=".4"/>
+                    <path d="M58 90 H122 M111 79 L122 90 L111 101"
+                          fill="none" stroke="currentColor" stroke-width="5"/>
+                </svg>
+                <span class="brand-name">DEBERARDINIS DESIGN</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="project-page">
+
+            <!-- Project Hero -->
+            <header class="project-hero">
+                <div class="project-hero-meta">
+                    <span>01 / GAME DEVELOPMENT</span>
+                    <span>UNITY · C# · 2D GAMEPLAY</span>
+                </div>
+
+                <h1 class="project-hero-title">
+                    Keelhaul<span class="title-period">.</span>
+                </h1>
+
+                <p class="project-hero-description">
+                    A top-down pirate adventure combining ship combat,
+                    faction relationships, trading, and exploration.
+                    Developed in Unity with C#, Keelhaul explores how
+                    interconnected gameplay systems can create a
+                    reactive world for the player.
+                </p>
+
+                <!-- Replace with an actual gameplay screenshot -->
+                <div class="project-hero-image">
+                    <img src="images/Keelhaul/keelhaul1.png"
+                         alt="Keelhaul gameplay showing the player's ship in the world">
+                </div>
+
+                <div class="project-hero-footer">
+                    <div>
+                        <span class="meta-label">Status</span>
+                        <strong>Academic Project / Prototype</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Engine</span>
+                        <strong>Unity</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Language</span>
+                        <strong>C#</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>01 / OVERVIEW</span>
+                    <h2>A world built around interconnected gameplay systems.</h2>
+                </div>
+
+                <div class="project-overview-grid">
+                    <div>
+                        <p>
+                            Keelhaul is a top-down 2D pirate game developed
+                            in Unity. The player takes control of a ship,
+                            explores the world, engages hostile vessels,
+                            interacts with factions, and manages resources
+                            through trading and port interactions.
+                        </p>
+
+                        <p>
+                            The project brings together several independent
+                            gameplay systems, including ship movement,
+                            combat, enemy behavior, reputation, trading,
+                            and quest tracking. These systems work together
+                            to give the player multiple ways to interact
+                            with the game world.
+                        </p>
+
+                        <p>
+                            I personally really enjoy open world games and found
+                            myself wondering if I could implement any of the systems I had 
+                            grown to love. Keelhaul was the product of that experiement. I didn't, however,
+                            just want to make a bunch of systems that were independent. That leaves for a game 
+                            that feels more like individual systems and less like the thriving game world that I 
+                            wanted to design here. 
+                        </p>
+                    </div>
+
+                    <aside class="project-facts">
+                        <div>
+                            <span>Role</span>
+                            <strong>Solo Developer</strong>
+                        </div>
+                        <div>
+                            <span>Focus</span>
+                            <strong>Gameplay Programming · Systems Design</strong>
+                        </div>
+                        <div>
+                            <span>Engine</span>
+                            <strong>Unity 2D</strong>
+                        </div>
+                        <div>
+                            <span>Language</span>
+                            <strong>C#</strong>
+                        </div>
+                        <div>
+                            <span>Art Tools</span>
+                            <strong>LibreSprite</strong>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Ship Systems -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>02 / PLAYER SYSTEMS</span>
+                    <h2>Ship movement, combat, and resource management.</h2>
+                </div>
+
+                <div class="section-content">
+                    <h3>Ship Movement</h3>
+                    <p>
+                        Implemented a ship movement controller with
+                        acceleration, deceleration, directional movement,
+                        and rotational control. Movement values are
+                        configurable, allowing the ship's handling
+                        characteristics to be tuned independently.
+                    </p>
+
+                    <h3>Naval Combat</h3>
+                    <p>
+                        Developed a cannon combat system with directional
+                        volleys, reload functionality, projectile movement,
+                        damage, and range limitations. The player can fire
+                        volleys using Q and E, with R used to reload.
+                    </p>
+
+                    <h3>Ship Attributes</h3>
+                    <p>
+                        Ships maintain gameplay attributes including
+                        health and cargo capacity. These values establish
+                        the foundation for combat consequences and
+                        resource management.
+                    </p>
+
+                    <h3>Projectile Behavior</h3>
+                    <p>
+                        Cannonballs are spawned and propelled through
+                        the game world with configurable speed and
+                        travel distance. Projectile behavior is tied
+                        into the combat system to apply damage to
+                        valid targets.
+                    </p>
+                </div>
+            </section>
+
+            <!-- AI Systems -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>03 / ARTIFICIAL INTELLIGENCE</span>
+                    <h2>Non-player ships with reactive behavior.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Enemy vessels use different behavioral states
+                        to determine how they respond to the player
+                        and the surrounding game world. I designed it this 
+                        way as I had never built 'complex' NPC AI before. Therefore, 
+                        with the plethora of errors I ran into trying to code seperate behaviors,
+                        I decided to make one document that categorizes states and triggers. In this, 
+                        every 'statemanager.cs' script would pull from its respective scriptable objects for 
+                        information about what faction it was associated with as well as what that vessel's patrol
+                        radius was. This established the parameters of when to trigger certain states. 
+                    </p>
+
+                    <h3>Patrol</h3>
+                    <p>
+                        NPC ships follow their patrol behavior while
+                        they are not actively engaging a target. Their patrol
+                        area is defined by a radius around the ship that they are in. 
+                        The NPC will select a random valid location within this radius, go to it, 
+                        then wait for a randomly generated amount of time before moving on. This is 
+                        the default state. 
+                    </p>
+
+                    <h3>Chase</h3>
+                    <p>
+                        When the player, or an enemy NPC, becomes a target, enemy ships
+                        can transition into a chase behavior and pursue
+                        the player's vessel. This is determined from what objects come into
+                        the patrol radius. As previously mentioned, the relevant scriptable Objects
+                        are attatched to the main state manager script. Therefore, the NPC knows not only 
+                        what faction it is apart of, but what factions it is unfriendly with. When an opposing 
+                        factions ship enters its radius, the ship will go to it and try to engage in naval battle.
+                    </p>
+
+                    <h3>Retaliate</h3>
+                    <p>
+                        The player doesn't belong to a faction, and therefore the player
+                        isn't seen immediatly as a threat by checking for the above mentioned 
+                        scriptable objects. However, the player can refrence their journal which gives them 
+                        the values for what their reputation is with each faction. Getting this number lower 
+                        will allow for NPC's to attack the player on sight, should their relation be low enough.
+                        Should the player just attack a friendly ship, the NPC will go into attack mode, even if the
+                        player holds a higher reputation with that faction. Attacking a friendly NPC ship is a quick way 
+                        to loose reputation fast and be barred from the ports.
+                    </p>
+
+                    <p>
+                        Separating these behaviors into distinct states
+                        provides a foundation for expanding enemy
+                        decision-making and encounter complexity.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Faction Systems -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>04 / WORLD SYSTEMS</span>
+                    <h2>Reputation and faction relationships.</h2>
+                </div>
+
+                <div class="project-overview-grid">
+                    <div>
+                        <p>
+                            Keelhaul features multiple factions with
+                            individual reputations. Player actions can
+                            influence relationships with these groups,
+                            creating different reactions depending on
+                            the player's standing.
+                        </p>
+
+                        <p>
+                            This system also rewards the player for completing quests with a faction.
+                            To make the world feel 'open' and to have player decision matter, each faction 
+                            has quests the player can choose to do to gain higher reputation with said faction.
+                            To make this feel 'rewarding' or useful to the player I also added certain effects that 
+                            take place at different reputation tiers. So, a player that likes to trade may choose to befriend
+                            one faction over another to get discounts on their wares. I felt this system needed to do more than just
+                            determine if an NPC would attack the player or not, and in my goal of building a 'open and alive' world I have
+                            expanded on this quite a bit.
+                        </p>
+                    </div>
+
+                    <aside class="project-facts">
+                        <div>
+                            <span>Faction 01</span>
+                            <strong>SaltFolk</strong>
+                        </div>
+                        <div>
+                            <span>Faction 02</span>
+                            <strong>Flayed Sails</strong>
+                        </div>
+                        <div>
+                            <span>Faction 03</span>
+                            <strong>Royal Navy</strong>
+                        </div>
+                        <div>
+                            <span>Faction 04</span>
+                            <strong>Tidewater Exchange</strong>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Trading and Journal -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>05 / INTERACTIVE SYSTEMS</span>
+                    <h2>Trading, quests, and player progression.</h2>
+                </div>
+
+                <div class="section-content">
+                    <h3>Port Trading</h3>
+                    <p>
+                        Implemented a port trading interface that allows
+                        the player to interact with the game's economy.
+                        The player maintains a wallet and can engage
+                        with trading functionality while managing
+                        available resources.
+                    </p>
+
+                    <h3>Player Currency</h3>
+                    <p>
+                        A wallet system tracks the player's available
+                        currency, providing a foundation for purchases
+                        and economic interactions.
+                    </p>
+
+                    <h3>Journal and Quest Tracking</h3>
+                    <p>
+                        The journal interface provides access to quest
+                        information and faction reputation. It can be
+                        opened with J and pauses gameplay while active.
+                    </p>
+
+                    <h3>System Integration</h3>
+                    <p>
+                        These features connect the player's actions
+                        to longer-term progression. Combat, reputation,
+                        trading, and quest information all contribute
+                        to the broader gameplay experience.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Development Approach -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>06 / DEVELOPMENT APPROACH</span>
+                    <h2>Building and connecting gameplay functionality.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Keelhaul provided an opportunity to work across
+                        several areas of gameplay programming within
+                        a single project. Rather than focusing on one
+                        isolated mechanic, development involved
+                        implementing movement, combat, AI, interfaces,
+                        and world interactions.
+                    </p>
+
+                    <p>
+                        A major part of the process was making these
+                        features function together. Ship combat needed
+                        to interact with health and enemy behavior.
+                        Faction reputation needed to reflect player
+                        interactions. Trading and the journal needed
+                        to communicate information about the player's
+                        progression.
+                    </p>
+
+                    <p>
+                        The project also provided practical experience
+                        with tuning gameplay values, implementing
+                        interactive UI, managing game state, and
+                        developing pixel-art assets.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section class="project-gallery">
+                <div class="gallery-heading">
+                    <span>07 / PROJECT GALLERY</span>
+                    <p>Gameplay, interfaces, and world development</p>
+                </div>
+
+                <div class="gallery-track">
+
+                    <figure class="gallery-slide">
+                        <img src="images/Keelhaul/keelhaul2.png"
+                             alt="Keelhaul ship gameplay">
+                        <figcaption>Sailing gameplay footage.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <img src="images/Keelhaul/keelhaul3.png"
+                             alt="Keelhaul naval combat">
+                        <figcaption>In-Port Trading Menu</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <img src="images/Keelhaul/keelhaul4.png"
+                             alt="Keelhaul trading or journal interface">
+                        <figcaption>Keelhaul Pause Menu</figcaption>
+                    </figure>
+                    
+                    <figure class="gallery-slide">
+                            <img src="images/Keelhaul/Keelhaul5.png"
+                                alt="Keelhaul reload/combat">
+                            <figcaption>At the bottom of the screen here you can see the player's reloading bar, as well as other ships health bars.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <img src="images/Keelhaul/Keelhaul6.png"
+                             alt="Keelhaul Port Interface">
+                        <figcaption>UI Popup when a player click within a ports 'dock range'.</figcaption>
+                    </figure> 
+                    
+                    <figure class="gallery-slide">
+                        <img src="images/Keelhaul/Keelhaul7.png"
+                             alt="Player's Inventory Screen">
+                        <figcaption>Player's Inventory Screen</figcaption>
+                    </figure>
+
+                </div>
+
+            </section>
+
+            <!-- Project Reflection -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>08 / DEVELOPMENT REFLECTION</span>
+                    <h2>Lessons from building a connected game world.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Keelhaul was an important exercise in expanding
+                        beyond individual gameplay mechanics and
+                        considering how multiple systems interact
+                        within a larger project.
+                    </p>
+
+                    <p>
+                        Developing the project highlighted the importance
+                        of managing shared game state, keeping gameplay
+                        values configurable, and ensuring that player
+                        actions produce consistent results across
+                        different systems.
+                    </p>
+
+                    <p>
+                        It also provided experience balancing the
+                        technical requirements of gameplay programming
+                        with the practical constraints of a project
+                        developed within an academic environment.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Status / End -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>09 / PROJECT STATUS</span>
+                    <h2>A completed academic development milestone.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Keelhaul was developed as a Central Piedmont
+                        Community College final project. While the full
+                        feature game wasn't built, I was still able to design
+                        the foundations for complex systems that are common in 
+                        open world games. Keelhaul brought together ship movement, naval
+                        combat, enemy behavior, faction reputation,
+                        trading, and quest tracking into a single
+                        playable project.
+                    </p>
+
+                    <p>
+                        The project represents practical experience
+                        with Unity, C#, gameplay programming, UI
+                        development, and the integration of
+                        interconnected game systems.
+                    </p>
+                </div>
+            </section>
+
+            <!-- End / Back -->
+            <div class="project-end">
+                <div>
+                    <span>RETURN</span>
+                    <h2>Back to selected work</h2>
+                </div>
+
+                <div class="project-links">
+                    <a href="index.html#projects">← All Projects</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Designed and developed by David DeBerardinis</p>
+        <p>Built with HTML, CSS, and GitHub Pages.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const particles = document.querySelectorAll('.particle, .orb');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function updateParticles() {
+                particles.forEach((p, i) => {
+                    const rect = p.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const strength = 0.012 * ((i % 3) + 1);
+                    const dx = (mouseX - cx) * strength;
+                    const dy = (mouseY - cy) * strength;
+
+                    p.style.transform = `translate(${dx}px, ${dy}px)`;
+                });
+
+                requestAnimationFrame(updateParticles);
+            }
+
+            updateParticles();
+        })();
+    </script>
+
+</body>
+</html>

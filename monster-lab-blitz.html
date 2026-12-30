@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monster Lab Blitz — David DeBerardinis</title>
+    <meta name="description" content="Monster Lab Blitz — a Unity 2D game featuring timed gameplay events, power systems, electrical effects, and audio integration.">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Atmosphere -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <svg class="brand-mark" viewBox="0 0 180 180" aria-hidden="true">
+                    <path d="M38 20 H100 A70 70 0 0 1 100 160 H38 Z"
+                          fill="none" stroke="currentColor" stroke-width="7"/>
+                    <path d="M58 43 H99 A47 47 0 0 1 99 137 H58 Z"
+                          fill="none" stroke="currentColor" stroke-width="3" opacity=".4"/>
+                    <path d="M58 90 H122 M111 79 L122 90 L111 101"
+                          fill="none" stroke="currentColor" stroke-width="5"/>
+                </svg>
+                <span class="brand-name">DEBERARDINIS DESIGN</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="project-page">
+
+            <!-- Project Hero -->
+            <header class="project-hero">
+                <div class="project-hero-meta">
+                    <span>02 / GAME DEVELOPMENT</span>
+                    <span>UNITY · C# · 2D GAMEPLAY</span>
+                </div>
+
+                <h1 class="project-hero-title">
+                    Monster Lab Blitz<span class="title-period">.</span>
+                </h1>
+
+                <p class="project-hero-description">
+                    A 2D arcade-style game built around an escalating
+                    gameplay event. Monster Lab Blitz combines timed
+                    power mechanics, dynamic visual effects, audio
+                    feedback, and reactive gameplay systems to turn
+                    a simple paddle experience into something more
+                    energetic and engaging.
+                </p>
+
+                <div class="project-hero-actions">
+                    <a href="https://play.unity.com/api/v1/games/game/5012d516-fdee-45d0-8060-243590cf49db/build/latest/frame"
+                    class="button button-primary"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        Play the game ↗
+                    </a>
+
+                    <a href="index.html#projects" class="button button-ghost">
+                        ← Back to projects
+                    </a>
+                </div>
+
+                <!-- Replace with actual gameplay screenshot -->
+                <div class="project-hero-image">
+                    <img src="images/MonsterLabBlitz/mlb1.png"
+                         alt="Monster Lab Blitz Main Menu">
+                </div>
+
+                <div class="project-hero-footer">
+                    <div>
+                        <span class="meta-label">Status</span>
+                        <strong>Academic Project / Prototype</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Engine</span>
+                        <strong>Unity</strong>
+                    </div>
+                    <div>
+                        <span class="meta-label">Language</span>
+                        <strong>C#</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>01 / OVERVIEW</span>
+                    <h2>Turning a simple gameplay loop into an escalating event.</h2>
+                </div>
+
+                <div class="project-overview-grid">
+                    <div>
+                        <p>
+                            Monster Lab Blitz is a 2D paddle game
+                            developed in Unity as an a final project 
+                            for one of my courses. I wanted to take a 
+                            basic arcade game and turn it into something
+                            much more developed. 
+                        </p>
+
+                        <p>
+                            The central feature is the Monster Blitz
+                            event. As the player progresses, a score
+                            threshold triggers a warning sequence,
+                            countdown, and temporary overcharge phase.
+                            During this event, additional objects,
+                            electrical effects, audio, and paddle
+                            feedback are activated together.
+                        </p>
+
+                        <p>
+                            Development involved gameplay scripting,
+                            UI implementation, audio organization,
+                            visual effects, and coordinating multiple
+                            systems through a shared event sequence.
+                        </p>
+                    </div>
+
+                    <aside class="project-facts">
+                        <div>
+                            <span>Role</span>
+                            <strong>Gameplay Systems & Implementation</strong>
+                        </div>
+                        <div>
+                            <span>Focus</span>
+                            <strong>Gameplay Programming · Feedback Systems</strong>
+                        </div>
+                        <div>
+                            <span>Engine</span>
+                            <strong>Unity 2D · URP</strong>
+                        </div>
+                        <div>
+                            <span>Language</span>
+                            <strong>C#</strong>
+                        </div>
+                        <div>
+                            <span>UI</span>
+                            <strong>TextMesh Pro · Unity UI</strong>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Monster Blitz Event -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>02 / CORE GAMEPLAY SYSTEM</span>
+                    <h2>A multi-stage event that changes the pace of gameplay.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        The Monster Blitz system monitors the player's
+                        score and activates should the criteria be met. 
+                        The traditional score is seperate from the player's 
+                        'Monster Energy' meter. Filling up this meter is what 
+                        triggers a 'blitz overload' event. While the base score is 
+                        still relevant, I wanted to make a seperate scored event that 
+                        keeps the game moving. 
+                    </p>
+
+                    <h3>Warning Sequence</h3>
+                    <p>
+                        The event begins with an on-screen reactor
+                        overload warning. Audio cues, screen flashes, and 
+                        blasts from Unity's built in particle system signify something
+                        is about to happen. This was designed to be chaotic, and the extra 
+                        points orbs that blast around the screen as well as the increased 'bounciness'
+                        of the central orb makes these events, ideally, adrenaline inducing.
+                    </p>
+
+                    <h3>Countdown</h3>
+                    <p>
+                        A three-stage countdown follows the warning.
+                        Each stage updates the event text and triggers
+                        its own audio and visual feedback.
+                    </p>
+
+                    <h3>Blitz Activation</h3>
+                    <p>
+                        Once the countdown finishes, the system
+                        activates the overcharge phase. Supporting
+                        gameplay, audio, and electrical effect systems
+                        are instructed to begin their respective
+                        behaviors.
+                    </p>
+
+                    <h3>Timed Shutdown</h3>
+                    <p>
+                        The active event runs for a configurable
+                        duration. When the timer expires, the systems
+                        are deactivated, the power meter resets,
+                        and the next score threshold is established.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Power and Orb Systems -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>03 / POWER MECHANICS</span>
+                    <h2>Collectibles, charging, and temporary overcharge.</h2>
+                </div>
+
+                <div class="section-content">
+                    <h3>Power Meter</h3>
+                    <p>
+                        A dedicated power meter tracks the game's
+                        progression toward the next Monster Blitz
+                        event. The system uses score thresholds
+                        to determine when the next event begins.
+                    </p>
+
+                    <h3>Power Orb Spawning</h3>
+                    <p>
+                        During the active Blitz phase, power orbs
+                        are spawned at randomized intervals.
+                        Their initial movement is configured with
+                        randomized directional force and rotation,
+                        creating variation in how they enter
+                        the play area.
+                    </p>
+
+                    <h3>Paddle Charge</h3>
+                    <p>
+                        Collecting power orbs registers with the
+                        central Blitz controller. Collection
+                        progress is tracked and passed to the
+                        paddle charge system, allowing the paddle
+                        to respond to collected power.
+                    </p>
+
+                    <h3>Temporary Power State</h3>
+                    <p>
+                        The overcharge phase has a defined duration.
+                        Once it ends, the paddle charge, electrical
+                        effects, audio behavior, and power meter
+                        are returned to their inactive states.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Visual Effects -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>04 / VISUAL FEEDBACK</span>
+                    <h2>Making gameplay events feel impactful.</h2>
+                </div>
+
+                <div class="section-content">
+                    <h3>Screen Flash</h3>
+                    <p>
+                        UI-based screen flashes are used throughout
+                        the warning, countdown, activation, and
+                        shutdown stages. Flash intensity can be
+                        configured independently for each stage.
+                    </p>
+
+                    <h3>Camera Shake</h3>
+                    <p>
+                        Camera movement is used to reinforce important
+                        event transitions. Different shake intensities
+                        are configured for warnings, countdowns,
+                        activation, and shutdown.
+                    </p>
+
+                    <h3>2D Electrical Effects</h3>
+                    <p>
+                        Electrical effects are coordinated with the
+                        active Blitz state. The project also uses
+                        2D lighting to reinforce the charged visual
+                        identity of the power mechanics.
+                    </p>
+
+                    <h3>Power Orb Appearance</h3>
+                    <p>
+                        Power orbs use distinct visual treatments,
+                        including electric blue, deep red, and purple
+                        variations, helping the collectibles stand
+                        out during active gameplay.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Audio -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>05 / AUDIO SYSTEM</span>
+                    <h2>Audio that responds to the state of the game.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Audio was organized through Unity's Audio
+                        Mixer to separate major sound categories
+                        and make the game's soundscape easier
+                        to manage.
+                    </p>
+
+                    <h3>Audio Mixer Organization</h3>
+                    <p>
+                        Mixer groups were established for Master,
+                        Music, and SFX, with an additional
+                        Atmospheric SFX group for environmental
+                        sounds and ambience.
+                    </p>
+
+                    <h3>Event Audio</h3>
+                    <p>
+                        The Blitz event uses distinct audio cues
+                        for warnings, countdown stages, activation,
+                        orb collection, and the active phase.
+                        Audio behavior is coordinated through
+                        a dedicated event audio director.
+                    </p>
+
+                    <h3>Atmospheric Sound</h3>
+                    <p>
+                        Ambient bubbling audio contributes to
+                        the laboratory setting, helping establish
+                        an environment beyond the immediate
+                        arcade gameplay.
+                    </p>
+
+                    <h3>Gameplay Feedback</h3>
+                    <p>
+                        Audio feedback is tied to player interaction
+                        and event progression, helping communicate
+                        changes in the game's state.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Development Approach -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>06 / DEVELOPMENT APPROACH</span>
+                    <h2>Coordinating independent systems through gameplay logic.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        One of the primary technical challenges was
+                        coordinating multiple systems during a single
+                        timed gameplay event. The central Blitz
+                        controller manages the event sequence and
+                        communicates with supporting systems for
+                        audio, paddle charging, and electrical effects.
+                    </p>
+
+                    <p>
+                        Coroutines are used to sequence the warning,
+                        countdown, timed active phase, and shutdown.
+                        This allows the event to progress through
+                        deliberate stages without requiring every
+                        effect to be managed independently in the
+                        main update loop.
+                    </p>
+
+                    <p>
+                        Configurable values are used for timing,
+                        spawn intervals, projectile force, camera
+                        shake, and screen flash intensity. This
+                        makes it possible to tune the experience
+                        without rewriting the event logic.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section class="project-gallery">
+                <div class="gallery-heading">
+                    <span>07 / PROJECT GALLERY</span>
+                    <p>Gameplay, overcharge events, and visual effects</p>
+                </div>
+
+                <div class="gallery-track">
+
+                    <figure class="gallery-slide">
+                        <img src="images/MonsterLabBlitz/mlb2.png"
+                             alt="Monster Lab Blitz standard gameplay">
+                        <figcaption>Core arcade gameplay</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <img src="images/MonsterLabBlitz/mlb3.png"
+                             alt="Monster Lab Blitz warning or countdown event">
+                        <figcaption>Reactor warning and event countdown</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <img src="images/MonsterLabBlitz/mlb4.png"
+                             alt="Monster Lab Blitz 'Screen Flash' Capture/Audio Editor View">
+                        <figcaption>The Audio configuration as well as an editor view of the setup.</figcaption>
+                    </figure>
+
+                </div>
+            </section>
+
+            <!-- Reflection -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>08 / DEVELOPMENT REFLECTION</span>
+                    <h2>Beyond the core mechanic.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Monster Lab Blitz provided practical experience
+                        with building gameplay systems that work
+                        together to create a more complete player
+                        experience.
+                    </p>
+
+                    <p>
+                        The project expanded my experience with
+                        coroutine-driven event sequencing, UI feedback,
+                        audio organization, 2D lighting, and coordinating
+                        gameplay behavior across multiple components.
+                    </p>
+
+                    <p>
+                        It also reinforced the importance of feedback
+                        in game development. A gameplay event is not
+                        defined only by what happens mechanically,
+                        but also by how the player sees, hears, and
+                        responds to it.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Project Status -->
+            <section class="project-section">
+                <div class="project-section-heading">
+                    <span>09 / PROJECT STATUS</span>
+                    <h2>Academic development project.</h2>
+                </div>
+
+                <div class="section-content">
+                    <p>
+                        Monster Lab Blitz was developed as an academic
+                        Unity project. Its implementation brought
+                        together a core arcade gameplay loop,
+                        score-driven event progression, temporary
+                        power mechanics, audio systems, and
+                        visual feedback.
+                    </p>
+
+                    <p>
+                        The project represents practical experience
+                        with C#, Unity's 2D toolset, gameplay event
+                        management, UI, audio integration, and
+                        visual effects.
+                    </p>
+                </div>
+            </section>
+
+            <!-- End / Back -->
+            <div class="project-end">
+                <div>
+                    <span>RETURN</span>
+                    <h2>Back to selected work</h2>
+                </div>
+
+                <div class="project-links">
+                    <a href="index.html#projects">← All Projects</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Designed and developed by David DeBerardinis</p>
+        <p>Built with HTML, CSS, and GitHub Pages.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const particles = document.querySelectorAll('.particle, .orb');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function updateParticles() {
+                particles.forEach((p, i) => {
+                    const rect = p.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const strength = 0.012 * ((i % 3) + 1);
+                    const dx = (mouseX - cx) * strength;
+                    const dy = (mouseY - cy) * strength;
+
+                    p.style.transform = `translate(${dx}px, ${dy}px)`;
+                });
+
+                requestAnimationFrame(updateParticles);
+            }
+
+            updateParticles();
+        })();
+    </script>
+
+</body>
+</html>

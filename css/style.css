@@ -1222,6 +1222,38 @@ section { scroll-margin-top: 105px; }
     border-bottom: 1px solid var(--border);
 }
 
+/* ===== Project hero action buttons ===== */
+.project-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin: 32px 0 8px;
+}
+
+.project-hero-actions .button {
+    min-height: 44px;
+    padding: 11px 18px;
+}
+
+/* Secondary / outline version of the button */
+.button-ghost {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-bright);
+}
+
+.button-ghost:hover {
+    border-color: var(--acid);
+    color: var(--acid);
+    text-shadow: 0 0 12px var(--acid-glow);
+    background: rgba(201, 244, 90, 0.05);
+}
+
+/* Make the primary button a bit tighter on project pages */
+.project-hero-actions .button-primary {
+    box-shadow: 0 0 18px var(--acid-glow);
+}
+
 .project-facts span {
     color: var(--text-muted);
     font-size: 0.6rem;
