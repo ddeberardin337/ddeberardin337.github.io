@@ -2034,8 +2034,7 @@ section { scroll-margin-top: 105px; }
     display: block;
     width: 100%;
     height: auto;
-    min-height: 520px;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 8 / 5;
     border: 0;
     background: #050408;
 }
@@ -2109,10 +2108,6 @@ section { scroll-margin-top: 105px; }
         grid-template-columns: 1fr;
         gap: 20px;
     }
-
-    .game-player iframe {
-        min-height: 420px;
-    }
 }
 
 @media (max-width: 600px) {
@@ -2137,9 +2132,5 @@ section { scroll-margin-top: 105px; }
     .game-entry-heading {
         align-items: flex-start;
         flex-direction: column;
-    }
-
-    .game-player iframe {
-        min-height: 300px;
     }
 }
