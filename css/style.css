@@ -2134,3 +2134,57 @@ section { scroll-margin-top: 105px; }
         flex-direction: column;
     }
 }
+
+/* Click-to-play Unity game loading */
+.game-player {
+    position: relative;
+}
+
+.game-player iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 520px;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #050408;
+}
+
+.game-launcher {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    border: 0;
+    cursor: pointer;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at center, rgba(100, 35, 150, 0.35), transparent 65%),
+        #050408;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    transition: background 0.2s ease;
+}
+
+.game-launcher:hover {
+    background:
+        radial-gradient(ellipse at center, rgba(150, 45, 200, 0.5), transparent 70%),
+        #050408;
+}
+
+.game-launcher span {
+    padding: 16px 28px;
+    border: 1px solid #a64dff;
+    background: rgba(10, 5, 20, 0.9);
+    box-shadow: 0 0 20px rgba(166, 77, 255, 0.3);
+}
+
+.game-player.is-loading .game-launcher {
+    display: none;
+}

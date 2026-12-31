@@ -114,11 +114,11 @@
 
                 <div class="game-player">
 
-                    <iframe
-                        src="games/monster-lab-blitz/index.html"
-                        title="Monster Lab Blitz playable game"
+                   <iframe
+                        data-src="games/monster-lab-blitz/index.html"
+                        title="Monster Lab Blitz"
                         allow="fullscreen"
-                        allowfullscreen>
+                        loading="lazy">
                     </iframe>
 
                     <div class="game-player-note">
@@ -162,10 +162,10 @@
                 <div class="game-player">
 
                     <iframe
-                        src="games/diseased/index.html"
-                        title="Diseased playable game"
+                        data-src="games/diseased/index.html"
+                        title="Diseased"
                         allow="fullscreen"
-                        allowfullscreen>
+                        loading="lazy">
                     </iframe>
 
                     <div class="game-player-note">
@@ -257,6 +257,30 @@
             updateParticles();
 
         })();
+    </script>
+
+    <script>
+        document.querySelectorAll('.game-player').forEach(player => {
+            const iframe = player.querySelector('iframe');
+
+            if (!iframe) return;
+
+            const button = document.createElement('button');
+            button.className = 'game-launcher';
+            button.type = 'button';
+            button.innerHTML = '<span>▶ PLAY GAME</span>';
+
+            button.addEventListener('click', () => {
+                const gameURL = iframe.dataset.src;
+
+                if (!gameURL) return;
+
+                iframe.src = gameURL;
+                player.classList.add('is-loading');
+            });
+
+            player.appendChild(button);
+        });
     </script>
 
 </body>
